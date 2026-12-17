@@ -1,0 +1,42 @@
+# Builds the C library through the build hook and runs dart analyze and
+# dart test on Linux (x64, arm64), macOS (arm64) and Windows (x64).
+# Runs only in the public release repository aloistr/swisseph3-dart
+# (GitHub-hosted runners are free there).
+name: Test
+
+# No push trigger: started by hand
+# (gh workflow run test.yml -R aloistr/swisseph3-dart, or "Run workflow").
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions: {}
+
+jobs:
+  test:
+    name: test (${{ matrix.name }}, Dart ${{ matrix.sdk }})
+    if: github.repository == 'aloistr/swisseph3-dart'
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, name: linux, sdk: 3.14.4}
+          - {os: ubuntu-24.04-arm, name: linux-arm64, sdk: 3.14.4}
+          - {os: macos-latest, name: macos-arm64, sdk: 3.14.4}
+          - {os: windows-2022, name: windows, sdk: 3.14.4}
+          # lowest SDK allowed by pubspec.yaml (sdk: ^3.11.0)
+          - {os: ubuntu-latest, name: linux, sdk: 3.11.0}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dart-lang/setup-dart@v1.8.2
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test

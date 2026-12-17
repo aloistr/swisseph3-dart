@@ -30,7 +30,7 @@ holds as long as the object is not shared through native code.
 
 ## Requirements
 
-- Dart SDK 3.11 or later. Plain Dart package; no Flutter needed.
+- Dart SDK 3.12 or later. Plain Dart package; no Flutter needed.
 - A C compiler on the build machine: the package compiles the Swiss
   Ephemeris C sources with a Dart build hook (`hook/build.dart`) at
   `dart run`, `dart test` or `dart build`.

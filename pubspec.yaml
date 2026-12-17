@@ -8,7 +8,7 @@ repository: https://github.com/aloistr/swisseph3-dart
 # guard: remove only for a release to pub.dev
 publish_to: none
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.12.0
 dependencies:
   code_assets: ^2.2.0
   ffi: ^2.2.0

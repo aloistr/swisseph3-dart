@@ -1,0 +1,6 @@
+include: package:lints/recommended.yaml
+analyzer:
+  errors:
+    # the constants keep the C names of swephexp.h
+    constant_identifier_names: ignore
+    non_constant_identifier_names: ignore

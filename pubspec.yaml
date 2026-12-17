@@ -5,8 +5,6 @@ name: swisseph3
 description: Dart binding for the Swiss Ephemeris 3 C library, thread-safe by design with one state context per object.
 version: 3.2.0
 repository: https://github.com/aloistr/swisseph3-dart
-# guard: remove only for a release to pub.dev
-publish_to: none
 environment:
   sdk: ^3.12.0
 dependencies:

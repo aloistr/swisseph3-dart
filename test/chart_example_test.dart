@@ -11,6 +11,9 @@
 // EPHE_PATH is an empty temporary directory, so the planets come from the
 // ephemeris compiled into the library. SE_EPHE_PATH is removed from the
 // environment, because the C library would take it instead.
+// The example writes UTF-8 (degree sign); decode it as such, not with the
+// system code page (Windows CI run 50098125455 showed 'Â°').
+import 'dart:convert';
 import 'dart:io';
 import 'package:test/test.dart';
 
@@ -22,7 +25,7 @@ void main() {
         ..remove('SE_EPHE_PATH')
         ..['EPHE_PATH'] = empty.path;
       final r = await Process.run(Platform.resolvedExecutable, ['run', 'example/chart_example.dart'],
-          environment: env, includeParentEnvironment: false);
+          environment: env, includeParentEnvironment: false, stdoutEncoding: utf8, stderrEncoding: utf8);
       expect(r.exitCode, 0, reason: '${r.stdout}${r.stderr}');
       final expected = File('test/data/chart_example.txt').readAsStringSync();
       // on Windows git may check out the reference file with CRLF line ends

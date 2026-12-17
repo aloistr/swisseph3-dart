@@ -29,8 +29,12 @@ jobs:
           - {os: ubuntu-24.04-arm, name: linux-arm64, sdk: 3.14.4}
           - {os: macos-latest, name: macos-arm64, sdk: 3.14.4}
           - {os: windows-2022, name: windows, sdk: 3.14.4}
-          # lowest SDK allowed by pubspec.yaml (sdk: ^3.11.0)
+          # older SDKs, to find the lowest one for pubspec.yaml: 3.11.0
+          # crashed in dlsym (FfiResolve) in run 50098125455
           - {os: ubuntu-latest, name: linux, sdk: 3.11.0}
+          - {os: ubuntu-latest, name: linux, sdk: '3.11'}
+          - {os: ubuntu-latest, name: linux, sdk: '3.12'}
+          - {os: ubuntu-latest, name: linux, sdk: '3.13'}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6

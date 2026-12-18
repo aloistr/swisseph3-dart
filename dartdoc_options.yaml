@@ -1,0 +1,13 @@
+dartdoc:
+  categoryOrder: ["Calculating a Chart", "Asteroids", "More", "Other Functions"]
+  categories:
+    "Calculating a Chart":
+      markdown: doc/chart.md
+    "Asteroids":
+      markdown: doc/asteroids.md
+    "More":
+      markdown: doc/more.md
+    "Other Functions":
+      markdown: doc/other_functions.md
+  showUndocumentedCategories: true
+  header: ["doc/header.html"]

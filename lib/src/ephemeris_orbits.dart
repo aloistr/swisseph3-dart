@@ -5,6 +5,7 @@ part of 'ephemeris.dart';
 /// positions of 6 doubles each, in the same form as [Calc.xx]
 /// (longitude, latitude, distance, and their speeds; or the equatorial or
 /// rectangular form chosen by the flags).
+/// {@category Other Functions}
 class NodesApsides {
   /// Ascending node.
   final List<double> ascending;
@@ -22,6 +23,7 @@ class NodesApsides {
 }
 
 /// Orbit functions of [Ephemeris] (manual 7). Errors throw [SweException].
+/// {@category Other Functions}
 extension EphemerisOrbits on Ephemeris {
   // common part of nodAps and nodApsUt
   NodesApsides _nodAps(double jd, int body, int flags, int method, bool ut) {

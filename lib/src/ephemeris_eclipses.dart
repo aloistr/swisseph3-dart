@@ -13,6 +13,7 @@ part of 'ephemeris.dart';
 /// [EphemerisEclipses.lunOccultWhenLoc], [EphemerisEclipses.lunEclipseWhen],
 /// [EphemerisEclipses.lunEclipseWhenLoc]). All times are Julian days in UT; a
 /// time that does not exist for this eclipse is 0.
+/// {@category Other Functions}
 class Eclipse {
   /// Type of the eclipse as bit flags: SE_ECL_TOTAL, SE_ECL_ANNULAR,
   /// SE_ECL_PARTIAL, SE_ECL_ANNULAR_TOTAL, SE_ECL_PENUMBRAL,
@@ -35,6 +36,7 @@ class Eclipse {
 }
 
 /// Result of [EphemerisEclipses.solEclipseWhere] and [EphemerisEclipses.lunOccultWhere].
+/// {@category Other Functions}
 class EclipseWhere {
   /// Type of the eclipse at that time: 0 if there is none, else
   /// SE_ECL_TOTAL, SE_ECL_ANNULAR or SE_ECL_PARTIAL, the first two
@@ -53,6 +55,7 @@ class EclipseWhere {
 }
 
 /// Result of [EphemerisEclipses.solEclipseHow] and [EphemerisEclipses.lunEclipseHow].
+/// {@category Other Functions}
 class EclipseHow {
   /// Type of the eclipse: 0 if there is none (for a solar eclipse: none
   /// visible at the place), else SE_ECL_TOTAL, SE_ECL_ANNULAR,
@@ -70,6 +73,7 @@ class EclipseHow {
 /// circumstances depend on the rotation of the Earth). `geopos` is
 /// (longitude, latitude, height above sea in m), east and north positive.
 /// Errors throw [SweException].
+/// {@category Other Functions}
 extension EphemerisEclipses on Ephemeris {
   // --- solar eclipses ---
 

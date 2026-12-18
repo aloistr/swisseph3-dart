@@ -32,6 +32,7 @@ part of 'ephemeris.dart';
 /// if the Sun were at the nadir), SE_HELFLAG_VISLIM_NOMOON (as if the
 /// Moon were at the nadir). Other SE_HELFLAG bits are for tests only.
 /// The lists given stay unchanged. Errors throw [SweException].
+/// {@category Other Functions}
 extension EphemerisHeliacal on Ephemeris {
   /// Next heliacal event of [object] after [jdStartUt]
   /// (`swe_ctx_heliacal_ut`, manual 8.17). Works between the latitudes

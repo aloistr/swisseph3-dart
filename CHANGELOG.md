@@ -1,3 +1,13 @@
+## Unreleased
+
+Documentation only, no change of the code:
+
+- README, `example/example.dart` and the API documentation start with a
+  chart (planets, houses), then the built-in asteroids; all other
+  functions are grouped under "Other Functions".
+- API documentation also on https://www.astro.com/swisseph/bindings/dart/
+  (`tool/build-docs.sh`).
+
 ## 3.2.0
 
 First version. Contains Swiss Ephemeris 3.02.00.

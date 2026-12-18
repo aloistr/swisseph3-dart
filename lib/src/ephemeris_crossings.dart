@@ -11,6 +11,7 @@ part of 'ephemeris.dart';
 /// error (in C: a result before the start time) throws [SweException]. A
 /// time in UT is UT1: convert it to a UTC date with
 /// [EphemerisTime.jdut1ToUtc], a time in TT with [EphemerisTime.jdetToUtc].
+/// {@category Other Functions}
 extension EphemerisCrossings on Ephemeris {
   // checks the result of solcross/mooncross: a time before the start is an error
   double _crossing(double jx, double start, Pointer<Char> serr) {

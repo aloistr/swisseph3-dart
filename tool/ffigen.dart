@@ -26,6 +26,15 @@ const stateless = {
 // (swephexp.h:403-405), the generated value would be that of the build host
 const skipMacros = {'SE_EPHE_PATH'};
 
+// constants shown first in the documentation (dartdoc categories)
+const chartConsts = {
+  'SE_SUN', 'SE_MOON', 'SE_MERCURY', 'SE_VENUS', 'SE_MARS', 'SE_JUPITER',
+  'SE_SATURN', 'SE_URANUS', 'SE_NEPTUNE', 'SE_PLUTO', 'SE_MEAN_NODE',
+  'SE_TRUE_NODE', 'SE_MEAN_APOG', 'SE_ASC', 'SE_MC', 'SEFLG_SWIEPH',
+  'SEFLG_SPEED',
+};
+const asteroidConsts = {'SE_CHIRON', 'SE_PHOLUS', 'SE_CERES', 'SE_PALLAS', 'SE_JUNO', 'SE_VESTA'};
+
 // the code asset built by hook/build.dart (assetName src/bindings.g.dart)
 const assetId = 'package:swisseph3/src/bindings.g.dart';
 
@@ -100,6 +109,21 @@ Future<void> main() async {
       ),
     ],
   ).generate();
+  // dartdoc categories (dartdoc_options.yaml): the constants of a chart
+  // and of the built-in asteroids first, all others under Other Functions
+  final cfile = File.fromUri(root.resolve('lib/src/constants.g.dart'));
+  final tagged = cfile.readAsLinesSync().map((l) {
+    final m = RegExp(r'^const \w+ (\w+) =').firstMatch(l);
+    if (m == null) return l;
+    final n = m[1]!;
+    final cat = asteroidConsts.contains(n)
+        ? 'Asteroids'
+        : chartConsts.contains(n)
+            ? 'Calculating a Chart'
+            : 'Other Functions';
+    return '/// {@category $cat}\n$l';
+  });
+  cfile.writeAsStringSync('${tagged.join('\n')}\n');
   // every stateless function of the manual must exist in the header
   final missing = stateless.difference(included);
   if (missing.isNotEmpty) {

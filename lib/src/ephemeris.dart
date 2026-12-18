@@ -44,6 +44,7 @@ const int _pad = 100;
 
 /// Error of the C library, or of an argument the C library would not
 /// handle correctly.
+/// {@category More}
 class SweException implements Exception {
   /// Negative return code of the C function (usually -1, ERR).
   final int code;
@@ -57,6 +58,7 @@ class SweException implements Exception {
 
 /// Result of [Ephemeris.calc], [Ephemeris.calcUt], [Ephemeris.calcPctr]
 /// and the fixed star functions.
+/// {@category Calculating a Chart}
 class Calc {
   /// Position and speed, 6 doubles (manual 3.4):
   /// - ecliptic (default): `[0]` longitude, `[1]` latitude in degrees, `[2]`
@@ -84,6 +86,7 @@ class Calc {
 }
 
 /// Result of the fixed star functions.
+/// {@category Other Functions}
 class Star {
   /// Full name of the star found: traditional and nomenclature name,
   /// separated by a comma, e.g. "Aldebaran,alTau" (manual 6.2).
@@ -162,6 +165,7 @@ Calc _calcResult(int ret, Pointer<Double> xx, Pointer<Char> serr) {
 ///
 /// More methods are in the extensions of this library (stars, crossings,
 /// orbits, eclipses, heliacal, time, houses).
+/// {@category Calculating a Chart}
 class Ephemeris implements Finalizable {
   static final _finalizer = NativeFinalizer(
       Native.addressOf<NativeFunction<Void Function(Pointer<c.swe_ctx>)>>(c.swe_ctx_free).cast());

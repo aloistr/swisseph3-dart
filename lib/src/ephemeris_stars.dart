@@ -20,6 +20,7 @@ part of 'ephemeris.dart';
 /// The result has the full name found, traditional and nomenclature name
 /// separated by a comma, e.g. "Aldebaran,alTau"; it can be used for the
 /// next search. Errors (e.g. an unknown star) throw [SweException].
+/// {@category Other Functions}
 extension EphemerisStars on Ephemeris {
   // common part of the four position functions
   Star _fixstar(String star, double jd, int flags, int which) {

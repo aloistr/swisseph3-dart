@@ -6,6 +6,7 @@ part of 'ephemeris.dart';
 /// [EphemerisTime.jdetToUtc], [EphemerisTime.jdut1ToUtc] and
 /// [utcTimeZone]. `second` is decimal; at a past leap second it may be
 /// up to 60.9999 (manual 9.2).
+/// {@category Other Functions}
 typedef UtcDate = ({int year, int month, int day, int hour, int minute, double second});
 
 /// Time functions of [Ephemeris] (manual 9, 10, 12, 17, 18.6.8).
@@ -15,6 +16,7 @@ typedef UtcDate = ({int year, int month, int day, int hour, int minute, double s
 /// in their names need UT1 ("jdUt"). [julday] of a clock time gives
 /// neither; convert a UTC date with [utcToJd], and back with [jdut1ToUtc]
 /// or [jdetToUtc]. UT1 = TT - Delta T.
+/// {@category Other Functions}
 extension EphemerisTime on Ephemeris {
   // --- Delta T ---
 

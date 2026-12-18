@@ -3,6 +3,7 @@
 part of 'ephemeris.dart';
 
 /// Result of the house functions (manual 15).
+/// {@category Calculating a Chart}
 class Houses {
   /// House cusps in degrees, numbered as in C: `cusps[1]` = cusp of house
   /// 1 .. `cusps[12]` = cusp of house 12, `cusps[0]` = 0; 13 elements, 37
@@ -77,6 +78,7 @@ Pointer<Double> _ascmcIn(Arena a, String hsys, double? sunDeclination) {
 /// gives Placidus without an error. Geographic longitude east and
 /// latitude north are positive (manual 14). The Julian day is in UT
 /// (UT1, see [EphemerisTime.utcToJd]).
+/// {@category Calculating a Chart}
 extension EphemerisHouses on Ephemeris {
   /// House cusps and points for a date and place (`swe_ctx_houses_ex`,
   /// manual 15.4). [flags]: 0 (tropical, true equator and equinox of
